@@ -37,18 +37,20 @@ https://github.com/user-attachments/assets/8d1ddfe6-b401-4263-ac8c-0c2712ae731d
 
 ## 🔥🔥🔥 News
 
+- **2026-12-03:** Released the standalone [motion retargeting code](#motion-retargeting) and [retargeting guide](retarget/README.md).
 - **2026-10-20:** Released the [HUMOTO and GRAB retargeted references](https://huggingface.co/datasets/naichuan04/DexWeave): 735 and 1,335 sequences, respectively, with matching evaluation NPZ files.
 - **2026-09-30:** Released the [project website](https://dexweave.github.io/), [paper](https://arxiv.org/abs/2609.34724), and this repository.
 
 ## ⚒️ TODO
 
 - [ ] Release the complete source code.
+- [x] Release the standalone motion retargeting pipeline.
 - [x] Release evaluation and visualization code for HUMOTO and GRAB.
 - [x] Release paper
 
 ## Installation
 
-Create the environment, then run all commands from the repository root.
+For the released HUMOTO and GRAB references, create the viewer and evaluation environment. Run the commands below from the repository root. The [motion retargeting pipeline](#motion-retargeting) has its own environment.
 
 ```bash
 git clone https://github.com/WU-CVGL/DexWeave.git
@@ -117,7 +119,7 @@ DexWeave/
 
 - Retain the GRAB subject directory, such as `s9/wineglass_pass_1`. Evaluation requires the MuJoCo XML, URDF, and meshes shown above.
 
-- scripts load all robot and object resources from `resources/`.
+- The dataset viewer and evaluator load robot and object resources from `resources/`.
 
 - Sequences are discovered automatically under `data/` and a partial download evaluates only local sequences.
 
@@ -208,13 +210,36 @@ evaluatioin/
 
 Summaries cover the current selection. After partial runs, use the full batch command with `--resume` to aggregate all downloaded sequences. Inapplicable metrics appear as `null` in JSON and `N/A` in the terminal; failures return a nonzero exit code.
 
+## Motion Retargeting
+
+The standalone pipeline fits human demonstrations to the Unitree G1 with Inspire hands. It uses object trajectories and hand contacts for HUMOTO, GRAB, and OMOMO. For LAFAN1 it fits body and arm motion with neutral fingers. The bundled robot has 41 independent degrees of freedom and 53 joint coordinates including coupled finger joints. Its URDF, MuJoCo model, and meshes are in [the G1 Inspire asset directory](assets/robots/g1_inspire_53dof/).
+
+From the repository root, create the `dexweave` Conda environment and build the native collision extension. The [setup script](retarget/setup.sh) uses the standalone [environment definition](retarget/environment.yml).
+
+```bash
+bash retarget/setup.sh
+conda activate dexweave
+python scripts/retarget.py --help
+```
+
+Obtain the source motions and prepare the datasets you want to use under `retarget/data/`. For example, after extracting the LAFAN1 BVH files, run one sequence and inspect its raw `refine.npz` trajectory and source scene with the retarget viewer. See the [retargeting guide](retarget/README.md) for dataset layouts, preprocessing, and output paths.
+
+```bash
+python scripts/retarget.py --dataset lafan1 --seq walk1_subject1
+python retarget/scripts/utils/rerun_visualizer.py --dataset lafan1 --seq walk1_subject1
+```
+
+The [root launcher](scripts/retarget.py) accepts explicit paths relative to your working directory. For the published HUMOTO and GRAB files, use the [dataset viewer](scripts/rerun_visualizer.py) to replay `*_opt.npz` motions and the [evaluator](scripts/evaluate.py) to score them with their matching `*_val.npz` files.
+
 ## License
 
-The visualization and evaluation code is released under the [MIT License](LICENSE). This does **not** license the motion data, object meshes, or third-party robot models under MIT.
+DexWeave's retargeting, visualization, and evaluation code is released under the [MIT License](LICENSE). Motion data, object meshes, third-party code, and robot assets retain their respective licenses.
 
 - **HUMOTO-derived references:** subject to the [Adobe Research License v1.1](https://adobe-research.github.io/humoto/Adobe%20Research%20License%20v1.1.pdf) and any applicable dataset agreement. The Adobe license permits noncommercial research and teaching; redistribution requires a license copy and preserved copyright notices.
 - **GRAB-derived references:** subject to the [GRAB terms](https://grab.is.tue.mpg.de/license.html) and the applicable written redistribution authorization. The public license permits noncommercial scientific research, education, and artistic use; further redistribution requires permission from Max-Planck.
-- **Robot models and meshes:** retain their original third-party terms. The [Unitree BSD-3-Clause license](https://github.com/unitreerobotics/unitree_ros/blob/master/LICENSE) applies to materials originating from that repository, not to independently sourced Inspire hand resources. Preserve the applicable licenses, copyright notices, and disclaimers when redistributing these files.
+- OMOMO and LAFAN1 inputs are distributed by their authors. Follow their download and use terms, cite the datasets used, and observe the separate terms for SMPL-X models and InterMimic tracks when using those inputs. See the [OMOMO release](https://github.com/lijiaman/omomo_release), [LAFAN1 release](https://github.com/ubisoft/ubisoft-laforge-animation-dataset), and [dataset preparation guide](retarget/README.md#2-prepare-data).
+- Robot models and meshes retain their third-party terms. Unitree G1 materials originating in `unitree_ros` use its BSD-3-Clause license. Independently sourced Inspire hand resources retain their own terms. Preserve the applicable licenses, copyright notices, and disclaimers when redistributing these files. See the [Unitree license](https://github.com/unitreerobotics/unitree_ros/blob/master/LICENSE).
+- The native collision extension uses vendored libigl headers under MPL-2.0. The fast winding number implementation by Side Effects Software retains its embedded MIT notice. See the [source attribution](retarget/scripts/third_party/libigl/SOURCE.md) and [MPL-2.0 license](retarget/scripts/third_party/libigl/LICENSE.MPL2).
 
 ## Citation
 

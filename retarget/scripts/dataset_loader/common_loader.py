@@ -1,0 +1,58 @@
+"""Canonical frame construction shared by environment-interaction datasets."""
+
+import numpy as np
+
+
+def build_environment_pipeline_frame(
+    sequence_data: dict,
+    frame_idx: int,
+    *,
+    frame_index: int | None = None,
+    retimed_frame_index: int | None = None,
+    object_name: str | None = None,
+    object_size=None,
+    object_obb_size=None,
+    object_mesh_path: str | None = None,
+) -> dict:
+    t = int(frame_idx)
+    return {
+        "frame_index": t if frame_index is None else int(frame_index),
+        "retimed_frame_index": t if retimed_frame_index is None else int(retimed_frame_index),
+        "Pelvis_p": sequence_data["pelvis_T"][t][:3, 3],
+        "Pelvis_T": sequence_data["pelvis_T"][t],
+        "Torso_p": sequence_data["torso_T"][t][:3, 3] if sequence_data.get("torso_T") is not None else None,
+        "Torso_T": sequence_data["torso_T"][t] if sequence_data.get("torso_T") is not None else None,
+        "LeftFoot_p": sequence_data["l_foot_T"][t][:3, 3],
+        "RightFoot_p": sequence_data["r_foot_T"][t][:3, 3],
+        "L_Shoulder_p": sequence_data["l_shoulder_T"][t][:3, 3] if sequence_data["l_shoulder_T"] is not None else None,
+        "L_Elbow_p": sequence_data["l_elbow_T"][t][:3, 3] if sequence_data["l_elbow_T"] is not None else None,
+        "LeftHand_p": sequence_data["l_wrist_T"][t][:3, 3],
+        "R_Shoulder_p": sequence_data["r_shoulder_T"][t][:3, 3] if sequence_data["r_shoulder_T"] is not None else None,
+        "R_Elbow_p": sequence_data["r_elbow_T"][t][:3, 3] if sequence_data["r_elbow_T"] is not None else None,
+        "RightHand_p": sequence_data["r_wrist_T"][t][:3, 3],
+        "LeftHand_T": sequence_data["l_wrist_T"][t],
+        "RightHand_T": sequence_data["r_wrist_T"][t],
+        "L_Hip_p": sequence_data["l_hip_T"][t][:3, 3] if sequence_data["l_hip_T"] is not None else None,
+        "L_Hip_T": sequence_data["l_hip_T"][t] if sequence_data["l_hip_T"] is not None else None,
+        "L_Knee_p": sequence_data["l_knee_T"][t][:3, 3] if sequence_data["l_knee_T"] is not None else None,
+        "R_Hip_p": sequence_data["r_hip_T"][t][:3, 3] if sequence_data["r_hip_T"] is not None else None,
+        "R_Hip_T": sequence_data["r_hip_T"][t] if sequence_data["r_hip_T"] is not None else None,
+        "R_Knee_p": sequence_data["r_knee_T"][t][:3, 3] if sequence_data["r_knee_T"] is not None else None,
+        "LeftFoot_T": sequence_data["l_foot_T"][t],
+        "RightFoot_T": sequence_data["r_foot_T"][t],
+        "LeftFootHeading_rad": float(sequence_data["l_foot_heading_rad"][t]),
+        "RightFootHeading_rad": float(sequence_data["r_foot_heading_rad"][t]),
+        "LeftToeBase_T": sequence_data["l_toe_base_T"][t] if sequence_data.get("l_toe_base_T") is not None else None,
+        "RightToeBase_T": sequence_data["r_toe_base_T"][t] if sequence_data.get("r_toe_base_T") is not None else None,
+        "L_ToeTip_T": sequence_data["l_toe_tip_T"][t] if sequence_data.get("l_toe_tip_T") is not None else None,
+        "R_ToeTip_T": sequence_data["r_toe_tip_T"][t] if sequence_data.get("r_toe_tip_T") is not None else None,
+        "l_fingers_tips": {key: mats[t] for key, mats in sequence_data["l_tips"].items()} if sequence_data.get("l_tips") else None,
+        "r_fingers_tips": {key: mats[t] for key, mats in sequence_data["r_tips"].items()} if sequence_data.get("r_tips") else None,
+        "l_fingers_chain": {finger: {label: mats[t] for label, mats in chain.items()} for finger, chain in sequence_data["l_chain"].items()} if sequence_data.get("l_chain") else None,
+        "r_fingers_chain": {finger: {label: mats[t] for label, mats in chain.items()} for finger, chain in sequence_data["r_chain"].items()} if sequence_data.get("r_chain") else None,
+        "obj_pose": sequence_data["obj_T"][t] if sequence_data.get("obj_T") is not None else None,
+        "object_name": object_name,
+        "object_size": np.asarray(object_size, dtype=float).copy() if object_size is not None else None,
+        "object_obb_size": np.asarray(object_obb_size, dtype=float).copy() if object_obb_size is not None else None,
+        "object_mesh_path": object_mesh_path,
+    }

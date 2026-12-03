@@ -1,0 +1,36 @@
+name: dexweave
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.10.14
+  - pip==25.1
+  - numpy=2.2.6
+  - scipy=1.15.2
+  - libblas=*=*openblas
+  - libcblas=*=*openblas
+  - liblapack=*=*openblas
+  - pinocchio=3.9.0
+  - coal=3.0.2
+  - libboost-devel=1.88.0
+  - libboost-python-devel=1.88.0
+  - eigen=3.4.0
+  - setuptools=78.1.1
+  - cxx-compiler
+  - pip:
+      - mujoco==3.12.0
+      - mink==1.1.0
+      - qpsolvers==4.11.0
+      - daqp==0.8.5
+      - trimesh==4.11.3
+      - rtree==1.4.1
+      - libigl==2.6.2
+      - coacd==1.0.11
+      - scikit-image==0.25.2
+      - PyYAML==6.0.3
+      - tqdm==4.67.1
+      - joblib==1.5.3
+      - torch==2.9.0
+      - smplx==0.1.28
+      - rerun-sdk==0.30.1
+      - pytest==8.4.2

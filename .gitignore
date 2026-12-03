@@ -5,3 +5,15 @@ evaluatioin*/
 __pycache__/
 *.py[cod]
 .cache/
+
+# Standalone retarget preprocessing scripts live alongside downloaded datasets.
+!/retarget/data/
+/retarget/data/*
+!/retarget/data/preprocess/
+
+# Python packaging, test caches and the retarget collision extension
+*.egg-info/
+.pytest_cache/
+/retarget/scripts/geometry/_collision_batch*.so
+/retarget/scripts/geometry/build/
+/retarget/tmp/

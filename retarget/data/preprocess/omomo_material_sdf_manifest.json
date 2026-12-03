@@ -1,0 +1,144 @@
+{
+  "schema": "omomo_material_sdf_reference_v1",
+  "method": "source_triangle_exact_distance_with_filled_surface_voxel_material",
+  "resolution": 256,
+  "surface_grid_margin_points": 2,
+  "rebuild_source_git_commit": "b9f56c8e",
+  "objects": [
+    {
+      "object_name": "clothesstand",
+      "files": {
+        "captured_objects/clothesstand_cleaned_simplified.obj": "43d7a5221325bb582cda59ce90620ca6ae84008fce6d2e21ae477df2848e2b22",
+        "rest_object_sdf_256_npy_files/clothesstand_cleaned_simplified.obj.npy": "dc97b3980182fb6f50a2266abf4e440c163741f366771a3db164693d3bdf5dd9",
+        "rest_object_sdf_256_npy_files/clothesstand_cleaned_simplified.obj.json": "495eb45be53c9ff2252a92a738e67fa274a3451b7edd9e0f94eaf9d3a284c88a",
+        "rest_object_sdf_256_npy_files/clothesstand_cleaned_simplified.obj.obj": "4d26efcd0a454c0bc0b0fe69c9d91ff222bb1b2bd8882897ec8a8863869bd39a"
+      }
+    },
+    {
+      "object_name": "floorlamp",
+      "files": {
+        "captured_objects/floorlamp_cleaned_simplified.obj": "f9d627d546dcaf118f662a37445b0d8ccdc4adaf5affab69d384ff8fd38d7a7d",
+        "rest_object_sdf_256_npy_files/floorlamp_cleaned_simplified.obj.npy": "b27a12926efada688af149317c546e2af64296c170570b82a99ea0643f34fbb1",
+        "rest_object_sdf_256_npy_files/floorlamp_cleaned_simplified.obj.json": "d65d19b06f1175b5762242151989b4a8622c50298d804853967e173f64c1869a",
+        "rest_object_sdf_256_npy_files/floorlamp_cleaned_simplified.obj.obj": "7f2f8d42ca3e4958167db2418565fa48ef997e4ca9a8c4067d4463b8f9b6154f"
+      }
+    },
+    {
+      "object_name": "largebox",
+      "files": {
+        "captured_objects/largebox_cleaned_simplified.obj": "b12b8e95cf12cc95f18cb9757048f35ad92764b78fa059a31742e3e35b88ffae",
+        "rest_object_sdf_256_npy_files/largebox_cleaned_simplified.obj.npy": "7449f79062336a38264e253268944a2b47a9af04c13713394c8f45caaa21fd4d",
+        "rest_object_sdf_256_npy_files/largebox_cleaned_simplified.obj.json": "7ae6eacffc9dcaa59119d869cb48bdc2fe285431fd070f5c1b392a9aade3a23b",
+        "rest_object_sdf_256_npy_files/largebox_cleaned_simplified.obj.ply": "28270b68bba8d325fc16c80df3dbf81557d3fe98ecba69b07ea6057b96281f87"
+      }
+    },
+    {
+      "object_name": "largetable",
+      "files": {
+        "captured_objects/largetable_cleaned_simplified.obj": "17f0ccfc25481e397f5491100c53d6337341b8eb105fee872635f6ab7948c5e8",
+        "rest_object_sdf_256_npy_files/largetable_cleaned_simplified.obj.npy": "75e99f85a85360eb2aaa1532e2e2554cac102c5421cad2b9d7c49389fa8351c8",
+        "rest_object_sdf_256_npy_files/largetable_cleaned_simplified.obj.json": "cb17ba624b778458eb1d2f606c05539c37ae2c14f590a2fd6c55f554de0939ea",
+        "rest_object_sdf_256_npy_files/largetable_cleaned_simplified.obj.obj": "4db9d7feac5195eedc070bc996e6e237ef24b27f125c4aeab6be21886e47bd64"
+      }
+    },
+    {
+      "object_name": "monitor",
+      "files": {
+        "captured_objects/monitor_cleaned_simplified.obj": "3f49731248ff12af19d8af9188bf2ae263b92c458644015210283724ee1b9851",
+        "rest_object_sdf_256_npy_files/monitor_cleaned_simplified.obj.npy": "661868f9815cbe3c0ca9921baab190dd9d7a1c75c76646b0ae947e0d0dc6b924",
+        "rest_object_sdf_256_npy_files/monitor_cleaned_simplified.obj.json": "2488ae1666e158466647f59a7a4ea2919efbd8e382cba3f6dec2c0743d1e616e",
+        "rest_object_sdf_256_npy_files/monitor_cleaned_simplified.obj.obj": "c790bfeb65a200dd4e4a42509cd84ac9c35bb6b344426835573857dc9ffe428d"
+      }
+    },
+    {
+      "object_name": "mop",
+      "files": {
+        "captured_objects/mop_cleaned_simplified.obj": "baef4348a47c9996311652d81b27346befa5b233b6b9df1cc69207fd5cc774d0",
+        "rest_object_sdf_256_npy_files/mop_cleaned_simplified.obj.npy": "786ff4830d0a1642cc54c527afe665f4c964bfb2bf53875186eb662105275e7a",
+        "rest_object_sdf_256_npy_files/mop_cleaned_simplified.obj.json": "243e47e7afc4bf5eb7144d296ab86db5303c5dc260b19af6a5133c824717ff4d",
+        "rest_object_sdf_256_npy_files/mop_cleaned_simplified.obj.obj": "4ebb30d3d9f930ec2f62dc179ac0a4e6716ff0e08bfaea0c744aabe6e50817c6"
+      }
+    },
+    {
+      "object_name": "plasticbox",
+      "files": {
+        "captured_objects/plasticbox_cleaned_simplified.obj": "8ed91a5cc833cd5ae90a921e698006b63bbcf76403d3e09a22b0356aaf2bf150",
+        "rest_object_sdf_256_npy_files/plasticbox_cleaned_simplified.obj.npy": "ec7366bff1b2aac35f29b948410d66f7bd334aa3c7d3d827c89f5af083d3995b",
+        "rest_object_sdf_256_npy_files/plasticbox_cleaned_simplified.obj.json": "3450a72b364b95894fb1efe056deba999727536bc555228f5054e1f92c6e5efe",
+        "rest_object_sdf_256_npy_files/plasticbox_cleaned_simplified.obj.ply": "64d131b63e4052a53e760f0f1a6c3f96434d59befea8c5447a7e575194c0b5f3"
+      }
+    },
+    {
+      "object_name": "smallbox",
+      "files": {
+        "captured_objects/smallbox_cleaned_simplified.obj": "3dc2468ccb5447194207f763a2275b32ab63088b45fc0725ce081022eecd24cf",
+        "rest_object_sdf_256_npy_files/smallbox_cleaned_simplified.obj.npy": "5c695478b811d60f4264fbde7801c81632f6329cf288f5f345bf4c5837889388",
+        "rest_object_sdf_256_npy_files/smallbox_cleaned_simplified.obj.json": "be431f46dad86e1ec31a8e4dcbe6018f63078a0d8d6a58b96b905982556c2576",
+        "rest_object_sdf_256_npy_files/smallbox_cleaned_simplified.obj.ply": "e4ad8064e765c65144f6e6dbd4e2d8bdaabbfecb0d6d692ce5e9634faaade46a"
+      }
+    },
+    {
+      "object_name": "smalltable",
+      "files": {
+        "captured_objects/smalltable_cleaned_simplified.obj": "c2271eacab1077142e62f24ddc6f76f478a76b997ed31c5dae36f459e77d289d",
+        "rest_object_sdf_256_npy_files/smalltable_cleaned_simplified.obj.npy": "fd8ae59b313401e95eca55c9f99557175bea4a71edc04ed0af2e7e88e4c53e15",
+        "rest_object_sdf_256_npy_files/smalltable_cleaned_simplified.obj.json": "cefab6f49c4c6808456f98721bf3aa2ae1e26c348a633c8b7aa8abb8fe2967b7",
+        "rest_object_sdf_256_npy_files/smalltable_cleaned_simplified.obj.obj": "012efd4a24d8b9494a2fec84be08135b69986efc8fe4605814ca6305ada50889"
+      }
+    },
+    {
+      "object_name": "suitcase",
+      "files": {
+        "captured_objects/suitcase_cleaned_simplified.obj": "40aebe2e2cd9e232f145ca0959771806e5de6327b269a586c4ad318c3331c827",
+        "rest_object_sdf_256_npy_files/suitcase_cleaned_simplified.obj.npy": "23b15a5399ae2ac8d224693934673b04d7aab1123b380d75162705f37166d88f",
+        "rest_object_sdf_256_npy_files/suitcase_cleaned_simplified.obj.json": "11f3d7dfde80e3991a506e0283417475ff13f6147d57b95037771f929c934477",
+        "rest_object_sdf_256_npy_files/suitcase_cleaned_simplified.obj.obj": "d3f8eb2c3130fa99eaedb6d3d1da40e8ead140c0849462a0183661035fdd05a5"
+      }
+    },
+    {
+      "object_name": "trashcan",
+      "files": {
+        "captured_objects/trashcan_cleaned_simplified.obj": "d23e3e6ae8b715464d06076a73a95685b983954f0ba1e402d01c80ad3a194733",
+        "rest_object_sdf_256_npy_files/trashcan_cleaned_simplified.obj.npy": "aa9f294c457c96cd45a84eb1b4f7f8bc66ca358ce58505556eb7677c85311d56",
+        "rest_object_sdf_256_npy_files/trashcan_cleaned_simplified.obj.json": "95a6fa2cae66cfd66f684471822b437fba3849ff0e99fd156e30ea9898d2efe2",
+        "rest_object_sdf_256_npy_files/trashcan_cleaned_simplified.obj.ply": "069de53314a7ce1f98237ba95080359df409d3f1e332896aa84aee391e913af2"
+      }
+    },
+    {
+      "object_name": "tripod",
+      "files": {
+        "captured_objects/tripod_cleaned_simplified.obj": "dec2043d5e0ca8b11ad6dd1cd6a29a7b5a2fe83e37a1c6d6fd3da02230baea33",
+        "rest_object_sdf_256_npy_files/tripod_cleaned_simplified.obj.npy": "62eaebf043e0fa12b28cda4229fd722cee07ccbe09ea5c72543d5b30472b9c9e",
+        "rest_object_sdf_256_npy_files/tripod_cleaned_simplified.obj.json": "2e868d3da8a2038eb72801ab5ea2d2e206bde707f4cc9d04c9e1fed7e2aa2d28",
+        "rest_object_sdf_256_npy_files/tripod_cleaned_simplified.obj.obj": "78a69cdfd1f41ccf88a23288b8366b927c182646ce017c4053c3f728bdf18dcd"
+      }
+    },
+    {
+      "object_name": "vacuum",
+      "files": {
+        "captured_objects/vacuum_cleaned_simplified.obj": "222217566521646d0174708a18d1f179d4ae0186349bc8015ae1a82d35a4a17a",
+        "rest_object_sdf_256_npy_files/vacuum_cleaned_simplified.obj.npy": "fbd4c903782caee923093d9d923eb186b4d904ccd6a55ed8816bd303bc3dfeb5",
+        "rest_object_sdf_256_npy_files/vacuum_cleaned_simplified.obj.json": "622e6d612cd2760f88067f4baa8c98389311085405faf428f3ca72b38ddc36e5",
+        "rest_object_sdf_256_npy_files/vacuum_cleaned_simplified.obj.obj": "c78e0941b0622dc5d42574508189219ffadbb7c58aeb210ebea792961b63c3a2"
+      }
+    },
+    {
+      "object_name": "whitechair",
+      "files": {
+        "captured_objects/whitechair_cleaned_simplified.obj": "1185e346b72137054eec9734f803249b1a6c1ce96c26bff1f34191b148464820",
+        "rest_object_sdf_256_npy_files/whitechair_cleaned_simplified.obj.npy": "a2a9220557072c91943106cbaad5916853928fdce5ce90e44a3de5aae1830e80",
+        "rest_object_sdf_256_npy_files/whitechair_cleaned_simplified.obj.json": "d09364945bd78fa71a4d5c1ba90156eabe33693a3d70047d7b51bd05c9894337",
+        "rest_object_sdf_256_npy_files/whitechair_cleaned_simplified.obj.ply": "d6d4aa6b9d0ebf626ecac0dad5283fb8b5dbd4225e67543f00d9cb4e56f01603"
+      }
+    },
+    {
+      "object_name": "woodchair",
+      "files": {
+        "captured_objects/woodchair_cleaned_simplified.obj": "b1d5c05d65abcaca0f33142ee5b5c658af6b597b84d48661faf73d6cbb14a813",
+        "rest_object_sdf_256_npy_files/woodchair_cleaned_simplified.obj.npy": "39d2a6767ec165c83d15d03401b4c5a7cd30e07aeb1ca8e304b251842d50510d",
+        "rest_object_sdf_256_npy_files/woodchair_cleaned_simplified.obj.json": "2ab37983a5ce407a418fb9874970f60e8e8691d22bccbd59798ca299aa4b074f",
+        "rest_object_sdf_256_npy_files/woodchair_cleaned_simplified.obj.ply": "ffe4e6086a78630f7b7cf72e4dc62769bcedc6abb943d12147bfd7baf05bbe4f"
+      }
+    }
+  ]
+}
